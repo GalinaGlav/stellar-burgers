@@ -1,17 +1,23 @@
-import { FC, useMemo } from 'react';
+import { FC, useEffect, useMemo, useState } from 'react';
 import { Preloader } from '../ui/preloader';
 import { OrderInfoUI } from '../ui/order-info';
 import { TIngredient, TOrder } from '@utils-types';
 import { useSelector } from '../../services/store';
 import { useParams } from 'react-router-dom';
+import { getOrderByNumberApi } from '@api';
 
 export const OrderInfo: FC = () => {
-  const orders: TOrder[] = useSelector((state) => state.feeds.orders);
+  const [orderData, setOrderData] = useState<TOrder | null>(null);
   const ingredients: TIngredient[] = useSelector(
     (state) => state.ingridients.ingridients
   );
   const { number } = useParams();
-  const orderData = orders.find((item) => `${item.number}` === number);
+
+  useEffect(() => {
+    getOrderByNumberApi(Number(number!)).then((data) => {
+      setOrderData(data.orders[0]);
+    });
+  }, []);
 
   const orderInfo = useMemo(() => {
     if (!orderData || !ingredients.length) return null;

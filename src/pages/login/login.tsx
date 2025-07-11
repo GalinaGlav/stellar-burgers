@@ -2,7 +2,7 @@ import { FC, SyntheticEvent, useState } from 'react';
 import { LoginUI } from '@ui-pages';
 import { loginUser, ordersUser } from '../../slices/user';
 import { useDispatch, useSelector } from '../../services/store';
-import { useNavigate } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { Preloader } from '@ui';
 
 export const Login: FC = () => {
@@ -11,11 +11,12 @@ export const Login: FC = () => {
   const [password, setPassword] = useState('');
   const dispatch = useDispatch();
   const navigate = useNavigate();
+  const location = useLocation();
 
   const handleSubmit = (e: SyntheticEvent) => {
     e.preventDefault();
     dispatch(loginUser({ email: email, password: password })).then(() => {
-      navigate('/profile');
+      navigate(location.state?.from || '/');
       dispatch(ordersUser());
     });
   };

@@ -2,7 +2,7 @@ import { FC, useMemo } from 'react';
 import { TIngredient } from '@utils-types';
 import { BurgerConstructorUI } from '@ui';
 import { useSelector, useDispatch } from '../../services/store';
-import { useNavigate } from 'react-router-dom';
+import { Navigate, useNavigate } from 'react-router-dom';
 import { clearOrder, orderBurger } from '../../slices/orderModalData';
 import { clearConstructor } from '../../slices/burgerConstructor';
 import { ordersUser } from '../../slices/user';
@@ -26,17 +26,19 @@ export const BurgerConstructor: FC = () => {
     if (!constructorItems.bun || orderRequest) {
       return;
     }
-    if (!isAuth) {
-      navigate('/login');
-    }
-    const burger: string[] = [];
-    burger.push(bun!._id);
-    burger.push(...ingredients.map((item) => item._id));
 
-    dispatch(orderBurger(burger)).then(() => {
-      dispatch(clearConstructor());
-      dispatch(ordersUser());
-    });
+    if (!isAuth) {
+      navigate('/login', { state: { from: location.pathname } });
+    } else {
+      const burger: string[] = [];
+      burger.push(bun!._id);
+      burger.push(...ingredients.map((item) => item._id));
+
+      dispatch(orderBurger(burger)).then(() => {
+        dispatch(clearConstructor());
+        dispatch(ordersUser());
+      });
+    }
   };
 
   const closeOrderModal = () => {

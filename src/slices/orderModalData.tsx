@@ -48,7 +48,7 @@ export const orderUser = createSlice({
       })
       .addCase(orderBurger.rejected, (state, action) => {
         state.loading = false;
-        state.error = action.error.message || 'Не удалось войти';
+        state.error = action.error.message || 'Не удалось оформить заказ';
       })
       .addCase(
         orderBurger.fulfilled,

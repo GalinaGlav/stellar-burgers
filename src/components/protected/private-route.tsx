@@ -5,7 +5,7 @@ type ProtectedRouteProps = {
   children: React.ReactElement;
 };
 
-export const ProtectedRoute = ({ children }: ProtectedRouteProps) => {
+export const PrivateProtectedRoute = ({ children }: ProtectedRouteProps) => {
   const isAuth = useSelector((state) => state.user.isAuth);
 
   if (!isAuth) {

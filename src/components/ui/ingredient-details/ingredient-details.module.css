@@ -22,3 +22,7 @@
   flex-direction: column;
   align-items: center;
 }
+
+.content_page {
+  margin: 120px auto;
+}

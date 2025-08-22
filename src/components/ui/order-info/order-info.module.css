@@ -2,6 +2,11 @@
   margin: 0 auto;
   width: 640px;
 }
+
+.content_page {
+  margin: 120px auto;
+}
+
 .number {
   text-align: center;
 }
@@ -71,6 +76,17 @@
   justify-content: flex-start;
   align-items: center;
 }
+
 .total {
   margin-left: auto;
 }
+
+.title {
+  font-family: 'Iceland';
+  font-weight: 400;
+  font-size: 28px;
+  line-height: 24px;
+  display: flex;
+  justify-content: center;
+}
+

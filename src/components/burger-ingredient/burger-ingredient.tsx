@@ -5,7 +5,10 @@ import { v4 } from 'uuid';
 import { BurgerIngredientUI } from '@ui';
 import { TBurgerIngredientProps } from './type';
 import { useDispatch } from '../../services/store';
-import { addBun, addIngredient } from '../../slices/burgerConstructor';
+import {
+  addBun,
+  addIngredient
+} from '../../slices/burgerConstructor/burgerConstructor';
 
 export const BurgerIngredient: FC<TBurgerIngredientProps> = memo(
   ({ ingredient, count }) => {

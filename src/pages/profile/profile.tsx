@@ -1,7 +1,7 @@
 import { ProfileUI } from '@ui-pages';
 import { FC, SyntheticEvent, useEffect, useState } from 'react';
 import { useDispatch, useSelector } from '../../services/store';
-import { updateUser } from '../../slices/user';
+import { updateUser } from '../../slices/user/user';
 import { TRegisterData } from '@api';
 import { Preloader } from '@ui';
 

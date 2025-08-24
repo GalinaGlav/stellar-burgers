@@ -4,8 +4,8 @@ import { BurgerConstructorUI } from '@ui';
 import { useSelector, useDispatch } from '../../services/store';
 import { Navigate, useNavigate } from 'react-router-dom';
 import { clearOrder, orderBurger } from '../../slices/orderModalData';
-import { clearConstructor } from '../../slices/burgerConstructor';
-import { ordersUser } from '../../slices/user';
+import { clearConstructor } from '../../slices/burgerConstructor/burgerConstructor';
+import { ordersUser } from '../../slices/user/user';
 
 export const BurgerConstructor: FC = () => {
   const { bun, ingredients } = useSelector((state) => state.burgerConstructor);

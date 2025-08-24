@@ -1,5 +1,5 @@
 import { createAsyncThunk, createSlice, PayloadAction } from '@reduxjs/toolkit';
-import { TIngredient } from '../utils/types';
+import { TIngredient } from '../../utils/types';
 import { getIngredientsApi } from '@api';
 
 export type InitialStateIngridients = {

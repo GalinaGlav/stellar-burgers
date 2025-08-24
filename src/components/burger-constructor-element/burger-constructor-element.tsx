@@ -5,7 +5,7 @@ import { useDispatch } from '../../services/store';
 import {
   moveIngridient,
   removeIngredient
-} from '../../slices/burgerConstructor';
+} from '../../slices/burgerConstructor/burgerConstructor';
 
 export const BurgerConstructorElement: FC<BurgerConstructorElementProps> = memo(
   ({ ingredient, index, totalItems }) => {

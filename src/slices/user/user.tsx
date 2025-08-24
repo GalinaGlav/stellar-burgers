@@ -10,7 +10,7 @@ import {
 } from '@api';
 import { createAsyncThunk, createSlice, PayloadAction } from '@reduxjs/toolkit';
 import { TOrder, TUser } from '@utils-types';
-import { deleteCookie, setCookie } from '../utils/cookie';
+import { deleteCookie, setCookie } from '../../utils/cookie';
 
 type TUserState = {
   data: TUser;
@@ -41,8 +41,8 @@ export const registerUser = createAsyncThunk(
   'user/registerUser',
   async (data: TRegisterData) => {
     const response = await registerUserApi(data);
-    setCookie('accessToken', response.accessToken);
     localStorage.setItem('refreshToken', response.refreshToken);
+    setCookie('accessToken', response.accessToken);
     return {
       user: response.user,
       accessToken: response.accessToken

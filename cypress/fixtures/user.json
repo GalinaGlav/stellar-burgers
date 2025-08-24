@@ -1,0 +1,9 @@
+{
+  "success": true,
+  "accessToken": "sImlhdebgzrpfJbY",
+  "refreshToken": "c53e8c91",
+  "user": {
+    "email": "ts@yandex.com",
+    "name": "Тестер"
+  }
+}

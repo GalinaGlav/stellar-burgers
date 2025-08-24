@@ -1,6 +1,6 @@
 import { FC, SyntheticEvent, useState } from 'react';
 import { LoginUI } from '@ui-pages';
-import { loginUser, ordersUser } from '../../slices/user';
+import { loginUser, ordersUser } from '../../slices/user/user';
 import { useDispatch, useSelector } from '../../services/store';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { Preloader } from '@ui';

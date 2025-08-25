@@ -1,5 +1,5 @@
 import { expect, test, describe } from '@jest/globals';
-import { fetchDataIngridients } from './ingredients';
+import { fetchDataIngredients } from './ingredients';
 import ingredientsReducer from './ingredients';
 import { configureStore } from '@reduxjs/toolkit';
 import * as api from '@api';
@@ -47,19 +47,24 @@ const ingredients = [
   }
 ];
 
+const createTestStore = () =>
+  configureStore({
+    reducer: { ingredients: ingredientsReducer }
+  });
+
 describe('проверка редьюсера ингридиента', () => {
+  let store: ReturnType<typeof createTestStore>;
+
+  beforeEach(() => {
+    store = createTestStore();
+  });
+
   test('загрузка', async () => {
     jest.spyOn(api, 'getIngredientsApi').mockResolvedValueOnce(ingredients);
 
-    const store = configureStore({
-      reducer: {
-        ingredients: ingredientsReducer
-      }
-    });
-
     expect(store.getState().ingredients.isLoading).toBeFalsy();
 
-    const promise = store.dispatch(fetchDataIngridients());
+    const promise = store.dispatch(fetchDataIngredients());
 
     expect(store.getState().ingredients.isLoading).toBeTruthy();
 
@@ -68,48 +73,36 @@ describe('проверка редьюсера ингридиента', () => {
     expect(store.getState().ingredients.isLoading).toBeFalsy();
   });
 
-  test('сохранение данных в стор', async () => {
+  test('сохранение данных', async () => {
     jest.spyOn(api, 'getIngredientsApi').mockResolvedValueOnce(ingredients);
 
-    const store = configureStore({
-      reducer: {
-        ingredients: ingredientsReducer
-      }
-    });
-
     expect(store.getState().ingredients.isLoading).toBeFalsy();
 
-    const promise = store.dispatch(fetchDataIngridients());
+    const promise = store.dispatch(fetchDataIngredients());
 
     expect(store.getState().ingredients.isLoading).toBeTruthy();
 
     await promise;
 
     expect(store.getState().ingredients.isLoading).toBeFalsy();
-    expect(store.getState().ingredients.ingridients).toEqual(ingredients);
+    expect(store.getState().ingredients.ingredients).toEqual(ingredients);
   });
 
-  test('запись ошибки в стор', async () => {
+  test('ошибка', async () => {
     jest
       .spyOn(api, 'getIngredientsApi')
-      .mockResolvedValueOnce(Promise.reject('my error'));
-
-    const store = configureStore({
-      reducer: {
-        ingredients: ingredientsReducer
-      }
-    });
+      .mockResolvedValueOnce(Promise.reject('error'));
 
     expect(store.getState().ingredients.isLoading).toBeFalsy();
     expect(store.getState().ingredients.error).toBe('');
 
-    const promise = store.dispatch(fetchDataIngridients());
+    const promise = store.dispatch(fetchDataIngredients());
 
     expect(store.getState().ingredients.isLoading).toBeTruthy();
 
     await promise;
 
     expect(store.getState().ingredients.isLoading).toBeFalsy();
-    expect(store.getState().ingredients.error).toBe('my error');
+    expect(store.getState().ingredients.error).toBe('error');
   });
 });

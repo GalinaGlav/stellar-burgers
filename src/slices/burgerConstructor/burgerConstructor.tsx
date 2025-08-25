@@ -6,7 +6,7 @@ type InitialState = {
   ingredients: TConstructorIngredient[];
 };
 
-const initialState: InitialState = {
+export const initialState: InitialState = {
   bun: null,
   ingredients: []
 };
@@ -30,7 +30,7 @@ const burgerConstructorSlice = createSlice({
       state.bun = null;
       state.ingredients = [];
     },
-    moveIngridient: (
+    moveIngredient: (
       state,
       action: PayloadAction<{ from: number; to: number }>
     ) => {
@@ -46,6 +46,6 @@ export const {
   addIngredient,
   removeIngredient,
   clearConstructor,
-  moveIngridient
+  moveIngredient
 } = burgerConstructorSlice.actions;
 export default burgerConstructorSlice.reducer;

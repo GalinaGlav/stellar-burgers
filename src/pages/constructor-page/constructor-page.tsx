@@ -5,7 +5,7 @@ import { FC } from 'react';
 import { useSelector } from '../../services/store';
 
 export const ConstructorPage: FC = () => {
-  const selector = useSelector((state) => state.ingridients.isLoading);
+  const selector = useSelector((state) => state.ingredients.isLoading);
   const isIngredientsLoading = selector;
   return (
     <>

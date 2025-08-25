@@ -2,48 +2,48 @@ import { createAsyncThunk, createSlice, PayloadAction } from '@reduxjs/toolkit';
 import { TIngredient } from '../../utils/types';
 import { getIngredientsApi } from '@api';
 
-export type InitialStateIngridients = {
-  ingridients: Array<TIngredient>;
+export type InitialStateIngredients = {
+  ingredients: Array<TIngredient>;
   isLoading: boolean;
   error: string | undefined;
 };
 
-const initialState: InitialStateIngridients = {
-  ingridients: [],
+const initialState: InitialStateIngredients = {
+  ingredients: [],
   isLoading: false,
   error: ''
 };
 
-export const fetchDataIngridients = createAsyncThunk<TIngredient[]>(
-  'ingridients/fetch',
+export const fetchDataIngredients = createAsyncThunk<TIngredient[]>(
+  'ingredients/fetch',
   async () => {
     const response = await getIngredientsApi();
     return response;
   }
 );
 
-const ingridientsSlice = createSlice({
-  name: 'burgerIngridients',
+const ingredientsSlice = createSlice({
+  name: 'burgerIngredients',
   initialState,
   reducers: {},
   extraReducers: (builder) => {
     builder
-      .addCase(fetchDataIngridients.pending, (state) => {
+      .addCase(fetchDataIngredients.pending, (state) => {
         state.isLoading = true;
         state.error = '';
       })
-      .addCase(fetchDataIngridients.rejected, (state, action) => {
+      .addCase(fetchDataIngredients.rejected, (state, action) => {
         state.isLoading = false;
         state.error = action.error.message || 'Что-то сломалось';
       })
       .addCase(
-        fetchDataIngridients.fulfilled,
+        fetchDataIngredients.fulfilled,
         (state, action: PayloadAction<TIngredient[]>) => {
           state.isLoading = false;
-          state.ingridients = action.payload;
+          state.ingredients = action.payload;
         }
       );
   }
 });
 
-export default ingridientsSlice.reducer;
+export default ingredientsSlice.reducer;

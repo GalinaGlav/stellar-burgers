@@ -5,10 +5,10 @@ import { useParams } from 'react-router-dom';
 import { useSelector } from '../../services/store';
 
 export const IngredientDetails: FC = () => {
-  const ingridients = useSelector((state) => state.ingridients.ingridients);
+  const ingredients = useSelector((state) => state.ingredients.ingredients);
   const { id } = useParams();
-  const ingredientData = ingridients.find(
-    (ingridient) => ingridient._id === id
+  const ingredientData = ingredients.find(
+    (ingredient) => ingredient._id === id
   );
 
   if (!ingredientData) {

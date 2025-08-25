@@ -1,9 +1,10 @@
 import { expect, test, describe } from '@jest/globals';
 import burgerConstructorReducer, {
   addIngredient,
-  moveIngridient,
-  removeIngredient
-} from '../../slices/burgerConstructor/burgerConstructor';
+  moveIngredient,
+  removeIngredient,
+  initialState
+} from './burgerConstructor';
 
 const ingredients = [
   {
@@ -53,11 +54,6 @@ const ingredients = [
 
 describe('Проверка редюсеров бургер конструктора', () => {
   test('добавление ингридиентов', () => {
-    const initialState = {
-      bun: null,
-      ingredients: []
-    };
-
     const newState = burgerConstructorReducer(
       initialState,
       addIngredient(ingredients[0])
@@ -70,11 +66,6 @@ describe('Проверка редюсеров бургер конструкто�
   });
 
   test('удаление ингридиентов', () => {
-    const initialState = {
-      bun: null,
-      ingredients: [ingredients[0]]
-    };
-
     const newState = burgerConstructorReducer(
       initialState,
       removeIngredient('1')
@@ -91,7 +82,7 @@ describe('Проверка редюсеров бургер конструкто�
 
     const newState = burgerConstructorReducer(
       initialState,
-      moveIngridient({ from: 0, to: 2 })
+      moveIngredient({ from: 0, to: 2 })
     );
 
     expect(newState).toEqual({

@@ -4,8 +4,8 @@ import { rootReducer } from './store';
 describe('Проверка инициализации редюсера', () => {
   test('редюсер', () => {
     const initialState = {
-      ingridients: {
-        ingridients: [],
+      ingredients: {
+        ingredients: [],
         isLoading: false,
         error: ''
       },

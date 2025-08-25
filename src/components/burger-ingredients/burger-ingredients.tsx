@@ -7,23 +7,25 @@ import { useSelector } from '../../services/store';
 import { Preloader } from '@ui';
 
 export const BurgerIngredients: FC = () => {
-  const { ingridients, isLoading } = useSelector((state) => state.ingridients);
+  const { ingredients: ingredients, isLoading } = useSelector(
+    (state) => state.ingredients
+  );
 
   const { buns, mains, sauces } = useMemo(() => {
     const buns: TIngredient[] = [];
     const mains: TIngredient[] = [];
     const sauces: TIngredient[] = [];
 
-    ingridients.forEach((ingridient) => {
-      switch (ingridient.type) {
+    ingredients.forEach((ingredient) => {
+      switch (ingredient.type) {
         case 'bun':
-          buns.push(ingridient);
+          buns.push(ingredient);
           break;
         case 'main':
-          mains.push(ingridient);
+          mains.push(ingredient);
           break;
         case 'sauce':
-          sauces.push(ingridient);
+          sauces.push(ingredient);
           break;
       }
     });
@@ -32,7 +34,7 @@ export const BurgerIngredients: FC = () => {
       mains,
       sauces
     };
-  }, [ingridients]);
+  }, [ingredients]);
 
   const [currentTab, setCurrentTab] = useState<TTabMode>('bun');
   const titleBunRef = useRef<HTMLHeadingElement>(null);

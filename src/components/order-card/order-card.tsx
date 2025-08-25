@@ -11,7 +11,7 @@ const maxIngredients = 6;
 export const OrderCard: FC<OrderCardProps> = memo(({ order }) => {
   const location = useLocation();
   const ingredients: TIngredient[] = useSelector(
-    (state) => state.ingridients.ingridients
+    (state) => state.ingredients.ingredients
   );
 
   const orderInfo = useMemo(() => {

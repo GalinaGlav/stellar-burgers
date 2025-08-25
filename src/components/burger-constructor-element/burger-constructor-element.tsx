@@ -3,7 +3,7 @@ import { BurgerConstructorElementUI } from '@ui';
 import { BurgerConstructorElementProps } from './type';
 import { useDispatch } from '../../services/store';
 import {
-  moveIngridient,
+  moveIngredient,
   removeIngredient
 } from '../../slices/burgerConstructor/burgerConstructor';
 
@@ -12,11 +12,11 @@ export const BurgerConstructorElement: FC<BurgerConstructorElementProps> = memo(
     const dispatch = useDispatch();
 
     const handleMoveDown = () => {
-      dispatch(moveIngridient({ from: index, to: index + 1 }));
+      dispatch(moveIngredient({ from: index, to: index + 1 }));
     };
 
     const handleMoveUp = () => {
-      dispatch(moveIngridient({ from: index, to: index - 1 }));
+      dispatch(moveIngredient({ from: index, to: index - 1 }));
     };
 
     const handleClose = () => {

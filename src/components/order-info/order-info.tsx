@@ -9,7 +9,7 @@ import { getOrderByNumberApi } from '@api';
 export const OrderInfo: FC = () => {
   const [orderData, setOrderData] = useState<TOrder | null>(null);
   const ingredients: TIngredient[] = useSelector(
-    (state) => state.ingridients.ingridients
+    (state) => state.ingredients.ingredients
   );
   const { number } = useParams();
 

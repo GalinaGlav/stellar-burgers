@@ -16,7 +16,7 @@ import { AppHeader, IngredientDetails, Modal, OrderInfo } from '@components';
 import { Route, Routes, useLocation, useNavigate } from 'react-router-dom';
 import { useDispatch } from '../../services/store';
 import { useEffect, useState } from 'react';
-import { fetchDataIngridients } from '../../slices/ingredients/ingredients';
+import { fetchDataIngredients } from '../../slices/ingredients/ingredients';
 import { fetchDataOrdersAll } from '../../slices/orders';
 import { PrivateProtectedRoute } from '../protected/private-route';
 import { getUser, ordersUser } from '../../slices/user/user';
@@ -33,7 +33,7 @@ const App = () => {
 
   useEffect(() => {
     dispatch(fetchDataOrdersAll());
-    dispatch(fetchDataIngridients());
+    dispatch(fetchDataIngredients());
     dispatch(getUser()).finally(() => {
       setIsCheked(true);
     });
